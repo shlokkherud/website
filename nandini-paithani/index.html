@@ -1,0 +1,2124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nandini Paithani</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <style>
+    :root {
+      --color-primary: #8B3A62;
+      --color-primary-light: #C97DA1;
+      --color-accent: #D4AF37;
+      --color-background: #FEF9F7;
+      --color-text: #3D2E2E;
+      --color-gradient: linear-gradient(135deg, #8B3A62 0%, #C97DA1 100%);
+      --shadow-light: 0 4px 15px rgba(0, 0, 0, 0.08);
+      --shadow-medium: 0 8px 30px rgba(0, 0, 0, 0.12);
+      --shadow-dark: 0 12px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+      background-color: var(--color-background);
+      color: var(--color-text);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Playfair Display', Georgia, serif;
+      line-height: 1.2;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Header Styles */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: white;
+      box-shadow: var(--shadow-light);
+      transition: box-shadow 0.3s ease;
+    }
+
+    .header:hover {
+      box-shadow: var(--shadow-medium);
+    }
+
+    .top-bar {
+      background: var(--color-gradient);
+      color: white;
+      padding: 10px 0;
+    }
+
+    .top-bar-content {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.875rem;
+    }
+
+    .top-bar-left {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .top-bar-item {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .top-bar-right {
+      color: var(--color-accent);
+    }
+
+    .main-header {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--color-primary);
+      transition: transform 0.3s ease;
+    }
+
+    .logo:hover {
+      transform: translateY(-2px);
+    }
+
+    .logo img {
+      width: 56px;
+      height: 56px;
+      display: block;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: var(--shadow-light);
+      background: white;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .logo img:hover {
+      transform: scale(1.08);
+      box-shadow: var(--shadow-medium);
+    }
+
+    .logo-text {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--color-primary);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 639px) {
+      .logo-text {
+        display: block;
+        font-size: 1.25rem;
+      }
+      .logo img {
+        width: 40px;
+        height: 40px;
+      }
+    }
+
+    .desktop-nav {
+      display: none;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    @media (min-width: 1024px) {
+      .desktop-nav {
+        display: flex;
+      }
+    }
+
+    .nav-button {
+      background: none;
+      color: inherit;
+      padding: 0.5rem;
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    .nav-button:hover {
+      color: var(--color-primary);
+      transform: translateY(-2px);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .info-button {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: var(--color-gradient);
+      color: white;
+      border-radius: 9999px;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-light);
+    }
+
+    .info-button:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-medium);
+    }
+
+    .info-button:active {
+      transform: translateY(0);
+    }
+
+    .info-button span {
+      display: none;
+    }
+
+    @media (min-width: 640px) {
+      .info-button span {
+        display: inline;
+      }
+    }
+
+    .mobile-menu-btn {
+      display: block;
+      padding: 0.5rem;
+      background: none;
+    }
+
+    @media (min-width: 1024px) {
+      .mobile-menu-btn {
+        display: none;
+      }
+    }
+
+    .mobile-nav {
+      background: white;
+      border-top: 1px solid #e5e7eb;
+      display: none;
+    }
+
+    .mobile-nav.active {
+      display: block;
+    }
+
+    .mobile-nav-content {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .mobile-nav-button {
+      text-align: left;
+      padding: 0.5rem;
+      background: none;
+      transition: color 0.2s;
+    }
+
+    .mobile-nav-button:hover {
+      color: var(--color-primary);
+    }
+
+    /* Hero Styles */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 300px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #f5e6db 0%, #e8d4c4 100%);
+    }
+
+    @media (min-width: 640px) {
+      .hero {
+        height: 400px;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        height: 500px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hero {
+        height: 600px;
+      }
+    }
+
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      animation: zoomInSubtle 8s ease-out forwards;
+    }
+
+    @keyframes zoomInSubtle {
+      from {
+        transform: scale(1.05);
+      }
+      to {
+        transform: scale(1);
+      }
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(139, 58, 98, 0.6) 0%, rgba(201, 125, 161, 0.4) 50%, rgba(212, 175, 55, 0.2) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-content {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    @media (min-width: 768px) {
+      .hero-content {
+        padding: 2rem;
+      }
+    }
+
+    .hero-text {
+      color: white;
+      max-width: 100%;
+      width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .hero-text {
+        max-width: 50%;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hero-text {
+        max-width: 42rem;
+      }
+    }
+
+    .hero-text h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+      line-height: 1.3;
+      animation: slideInDown 0.8s ease-out;
+    }
+
+    @keyframes slideInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (min-width: 640px) {
+      .hero-text h2 {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .hero-text h2 {
+        font-size: 2.75rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hero-text h2 {
+        font-size: 3.75rem;
+      }
+    }
+
+    .hero-text p {
+      font-size: 0.875rem;
+      margin-bottom: 1.5rem;
+      color: rgba(255, 255, 255, 0.95);
+      line-height: 1.5;
+      animation: slideInUp 0.8s ease-out 0.2s both;
+    }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (min-width: 640px) {
+      .hero-text p {
+        font-size: 1rem;
+        margin-bottom: 1.5rem;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .hero-text p {
+        font-size: 1.25rem;
+        margin-bottom: 2rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hero-text p {
+        font-size: 1.5rem;
+      }
+    }
+
+    .hero-button {
+      background: linear-gradient(135deg, #D4AF37 0%, #E8C547 100%);
+      color: var(--color-text);
+      padding: 0.5rem 1.5rem;
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-medium);
+      animation: slideInUp 0.8s ease-out 0.4s both;
+    }
+
+    @media (min-width: 640px) {
+      .hero-button {
+        padding: 0.75rem 2rem;
+        font-size: 1rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hero-button {
+        padding: 1rem 2.5rem;
+        font-size: 1.125rem;
+      }
+    }
+
+    .hero-button:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-dark);
+    }
+
+    .hero-button:active {
+      transform: translateY(-1px);
+    }
+
+    /* Section Styles */
+    .section {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 3rem 1rem;
+      animation: fadeInUp 0.6s ease-out;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .section-title {
+        font-size: 2.5rem;
+      }
+    }
+
+    .section-subtitle {
+      color: #6b7280;
+    }
+
+    .bg-gray {
+      background-color: #f9fafb;
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .product-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    /* Product Card */
+    .product-card {
+      background: white;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      box-shadow: var(--shadow-light);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .product-card:hover {
+      box-shadow: var(--shadow-dark);
+      transform: translateY(-8px);
+    }
+
+    .product-image-container {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 3/4;
+    }
+
+    .product-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .product-card:hover .product-image {
+      transform: scale(1.12);
+    }
+
+    .discount-badge {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      color: white;
+      padding: 0.35rem 0.85rem;
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-light);
+      animation: slideInLeft 0.4s ease-out;
+    }
+
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .wishlist-button {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      padding: 0.5rem;
+      background: white;
+      border-radius: 9999px;
+      box-shadow: var(--shadow-light);
+      transition: all 0.3s ease;
+      animation: slideInRight 0.4s ease-out;
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .wishlist-button:hover {
+      background-color: #fef2f2;
+      transform: scale(1.1);
+      box-shadow: var(--shadow-medium);
+    }
+
+    .product-info {
+      padding: 1rem;
+    }
+
+    .product-category {
+      font-size: 0.875rem;
+      color: #6b7280;
+      margin-bottom: 0.25rem;
+    }
+
+    .product-name {
+      font-size: 1.125rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .product-price {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .current-price {
+      font-size: 1.5rem;
+      color: var(--color-primary);
+    }
+
+    .original-price {
+      color: #9ca3af;
+      text-decoration: line-through;
+    }
+
+    .product-tags {
+      display: flex;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      color: #6b7280;
+      margin-bottom: 0.75rem;
+    }
+
+    .product-tag {
+      background-color: #f3f4f6;
+      padding: 0.25rem 0.5rem;
+      border-radius: 0.25rem;
+    }
+
+    .contact-button {
+      width: 100%;
+      background: var(--color-gradient);
+      color: white;
+      padding: 0.75rem;
+      border-radius: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-light);
+      font-weight: 500;
+    }
+
+    .contact-button:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-medium);
+    }
+
+    .contact-button:active {
+      transform: translateY(0);
+    }
+
+    /* Why Choose Us */
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .features-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .feature-item {
+      text-align: center;
+    }
+
+    .feature-icon {
+      width: 4rem;
+      height: 4rem;
+      background: linear-gradient(135deg, #D4AF37 0%, #E8C547 100%);
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      font-size: 2rem;
+      box-shadow: var(--shadow-light);
+      transition: all 0.3s ease;
+    }
+
+    .feature-item:hover .feature-icon {
+      transform: scale(1.1) rotateY(10deg);
+      box-shadow: var(--shadow-medium);
+    }
+
+    .feature-title {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-description {
+      color: #6b7280;
+    }
+
+    /* Footer */
+    .footer {
+      background: linear-gradient(135deg, #2d2520 0%, #3D2E2E 100%);
+      color: white;
+      margin-top: 4rem;
+    }
+
+    .footer-content {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 3rem 1rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .footer-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .footer-section h3,
+    .footer-section h4 {
+      font-size: 1.125rem;
+      margin-bottom: 1rem;
+      color: var(--color-accent);
+    }
+
+    .footer-section p {
+      color: #d1d5db;
+      font-size: 0.875rem;
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-links a {
+      color: #d1d5db;
+      text-decoration: none;
+      font-size: 0.875rem;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--color-accent);
+    }
+
+    .footer-contact {
+      list-style: none;
+      font-size: 0.875rem;
+      color: #d1d5db;
+    }
+
+    .footer-contact li {
+      display: flex;
+      align-items: start;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .social-link {
+      padding: 0.5rem;
+      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: 9999px;
+      display: flex;
+      transition: all 0.3s ease;
+    }
+
+    .social-link:hover {
+      background: linear-gradient(135deg, #D4AF37 0%, #E8C547 100%);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-light);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #4b5563;
+      padding-top: 1.5rem;
+      text-align: center;
+      font-size: 0.875rem;
+      color: #9ca3af;
+    }
+
+    /* Information Panel */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 50;
+      display: none;
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    .backdrop.active {
+      display: block;
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    .info-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100%;
+      width: 100%;
+      background: white;
+      box-shadow: var(--shadow-dark);
+      z-index: 50;
+      display: none;
+      flex-direction: column;
+      overflow-y: auto;
+      animation: slideInFromRight 0.3s ease-out;
+    }
+
+    @keyframes slideInFromRight {
+      from {
+        transform: translateX(100%);
+      }
+      to {
+        transform: translateX(0);
+      }
+    }
+
+    .info-panel.active {
+      animation: slideInFromRight 0.3s ease-out;
+    }
+
+    @media (min-width: 768px) {
+      .info-panel {
+        width: 500px;
+      }
+    }
+
+    .info-panel.active {
+      display: flex;
+    }
+
+    .info-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem;
+      border-bottom: 1px solid #e5e7eb;
+      background: var(--color-gradient);
+      color: white;
+    }
+
+    .info-header h2 {
+      font-size: 1.5rem;
+    }
+
+    .close-button {
+      padding: 0.5rem;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 9999px;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .close-button:hover {
+      background-color: rgba(255, 255, 255, 0.3);
+      transform: rotate(90deg);
+    }
+
+    .info-content {
+      flex: 1;
+      padding: 1.5rem;
+    }
+
+    .info-section {
+      margin-bottom: 2rem;
+    }
+
+    .info-section h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+      color: var(--color-primary);
+    }
+
+    .info-section p {
+      color: #374151;
+      line-height: 1.7;
+    }
+
+    .info-items {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .info-item {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .info-icon {
+      flex-shrink: 0;
+      color: var(--color-accent);
+    }
+
+    .info-item-content p {
+      margin-bottom: 0.25rem;
+    }
+
+    .info-item-content p:first-child {
+      font-weight: 500;
+    }
+
+    .info-item-content p:not(:first-child) {
+      color: #6b7280;
+    }
+
+    .service-list {
+      list-style: none;
+      color: #374151;
+    }
+
+    .service-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .service-bullet {
+      width: 0.5rem;
+      height: 0.5rem;
+      background-color: var(--color-accent);
+      border-radius: 9999px;
+    }
+
+    .map-placeholder {
+      background-color: #e5e7eb;
+      border-radius: 0.5rem;
+      height: 12rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .map-content {
+      text-align: center;
+      color: #6b7280;
+    }
+
+    .map-content svg {
+      margin: 0 auto 0.5rem;
+      color: var(--color-primary);
+    }
+
+    .cta-box {
+      background: var(--color-gradient);
+      color: white;
+      padding: 1.5rem;
+      border-radius: 0.75rem;
+      box-shadow: var(--shadow-medium);
+      transition: all 0.3s ease;
+    }
+
+    .cta-box:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-dark);
+    }
+
+    .cta-box h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+      color: white;
+    }
+
+    .cta-box p {
+      font-size: 0.875rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 1rem;
+    }
+
+    .cta-button {
+      display: inline-block;
+      background: linear-gradient(135deg, #D4AF37 0%, #E8C547 100%);
+      color: var(--color-text);
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-light);
+      font-weight: 600;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-medium);
+    }
+
+    .cta-button:active {
+      transform: translateY(0);
+    }
+
+    .hide-desktop {
+      display: none;
+    }
+
+    @media (max-width: 639px) {
+      .hide-mobile {
+        display: none;
+      }
+      .hide-desktop {
+        display: block;
+      }
+    }
+
+    /* Admin Panel Styles */
+    .admin-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100%;
+      width: 100%;
+      background: white;
+      box-shadow: var(--shadow-dark);
+      z-index: 60;
+      display: none;
+      flex-direction: column;
+      overflow-y: auto;
+      animation: slideInFromRight 0.3s ease-out;
+    }
+
+    @media (min-width: 768px) {
+      .admin-panel {
+        width: 600px;
+      }
+    }
+
+    .admin-panel.active {
+      display: flex;
+    }
+
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem;
+      border-bottom: 1px solid #e5e7eb;
+      background: var(--color-gradient);
+      color: white;
+      position: sticky;
+      top: 0;
+    }
+
+    .admin-header h2 {
+      font-size: 1.5rem;
+    }
+
+    .admin-content {
+      flex: 1;
+      padding: 1.5rem;
+    }
+
+    .admin-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      color: var(--color-primary);
+      font-size: 0.95rem;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      padding: 0.75rem;
+      border: 2px solid #e5e7eb;
+      border-radius: 0.5rem;
+      font-family: inherit;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--color-primary);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .admin-button {
+      background: var(--color-gradient);
+      color: white;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-light);
+    }
+
+    .admin-button:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-medium);
+    }
+
+    .admin-button:active {
+      transform: translateY(0);
+    }
+
+    .admin-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 59;
+      display: none;
+    }
+
+    .admin-backdrop.active {
+      display: block;
+    }
+
+    .admin-toggle {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 60px;
+      height: 60px;
+      background: var(--color-gradient);
+      border-radius: 9999px;
+      color: white;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-dark);
+      transition: all 0.3s ease;
+      z-index: 40;
+      font-size: 1.5rem;
+    }
+
+    .admin-toggle:hover {
+      transform: scale(1.1);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .products-list {
+      margin-top: 2rem;
+      border-top: 2px solid #e5e7eb;
+      padding-top: 2rem;
+    }
+
+    .products-list h3 {
+      color: var(--color-primary);
+      margin-bottom: 1rem;
+      font-size: 1.25rem;
+    }
+
+    .product-item {
+      background: #f9fafb;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-left: 4px solid var(--color-accent);
+    }
+
+    .product-item-info {
+      flex: 1;
+    }
+
+    .product-item-name {
+      font-weight: 600;
+      color: var(--color-primary);
+    }
+
+    .product-item-price {
+      font-size: 0.9rem;
+      color: #6b7280;
+    }
+
+    .delete-product-btn {
+      background: #ef4444;
+      color: white;
+      border: none;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.35rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 0.85rem;
+    }
+
+    .delete-product-btn:hover {
+      background: #dc2626;
+      transform: translateY(-2px);
+    }
+
+    .password-form {
+      background: #f9fafb;
+      padding: 1.5rem;
+      border-radius: 0.75rem;
+      border: 2px solid #e5e7eb;
+    }
+
+    .password-form h3 {
+      color: var(--color-primary);
+      margin-bottom: 1rem;
+    }
+
+    .success-message {
+      background: #d1fae5;
+      color: #047857;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      margin-bottom: 1rem;
+      border-left: 4px solid #10b981;
+    }
+  </style>
+
+</head>
+<body>
+  <div id="app"></div>
+
+  <script>
+    // Products Data
+    let defaultProducts = [
+      {
+        id: '1',
+        name: 'Double pallu Yeola Paithani',
+        category: 'Silk Sarees',
+        price: 1599,
+        originalPrice: 2999,
+        image: 'images/saree1.jpg',
+        description: 'Luxurious silk saree with intricate golden zari work, perfect for weddings and special occasions.',
+        fabric: 'Semi Silk',
+        color: 'paithani & Gold',
+        featured: true
+      },
+      {
+        id: '2',
+        name: 'Narayanpet Katan Silk Saree',
+        category: 'Silk Sarees',
+        price: 1499,
+        originalPrice: 2799,
+        image: 'images/saree2.jpg',
+        description: 'Authentic katan silk saree with traditional motifs and pure zari work.',
+        fabric: 'katan Silk',
+        color: 'black & rama',
+        featured: true
+      },
+      {
+        id: '3',
+        name: 'Cotton Comfort Saree',
+        category: 'Cotton Sarees',
+        price: 1299,
+        image: 'images/saree3.jpg',
+        description: 'Soft and breathable cotton saree perfect for daily wear and casual occasions.',
+        fabric: '100% Cotton',
+        color: 'Multi-Color',
+        featured: false
+      },
+      {
+        id: '4',
+        name: 'Irkal Paithani ',
+        category: 'Silk Sarees',
+        price: 7200,
+        image: 'images/saree4.jpg',
+        description: 'Contemporary designer saree with modern prints and embellishments.',
+        fabric: 'Pure Silk',
+        color: '',
+        featured: false
+      },
+      {
+        id: '5',
+        name: 'Bridal Collection Saree',
+        category: 'Bridal',
+        price: 12999,
+        originalPrice: 15999,
+        image: 'images/saree5.jpg',
+        description: 'Stunning bridal saree with heavy embroidery and stone work.',
+        fabric: 'Silk & Net',
+        color: 'Red & Gold',
+        featured: true
+      },
+      {
+        id: '6',
+        name: 'Elegant Chiffon',
+        category: 'Designer Sarees',
+        price: 2799,
+        image: 'images/saree6.jpg',
+        description: 'Light and flowy chiffon saree with delicate border work.',
+        fabric: 'Chiffon',
+        color: 'Pink',
+        featured: false
+      },
+      {
+        id: '7',
+        name: 'Kanjivaram Silk',
+        category: 'Silk Sarees',
+        price: 8999,
+        image: 'images/saree7.jpg',
+        description: 'Traditional Kanjivaram silk saree from South India with temple border.',
+        fabric: 'Kanjivaram Silk',
+        color: 'Green & Gold',
+        featured: false
+      },
+      {
+        id: '8',
+        name: 'Handloom Cotton',
+        category: 'Cotton Sarees',
+        price: 1899,
+        image: 'images/saree8.jpg',
+        description: 'Handwoven cotton saree supporting local artisans.',
+        fabric: 'Handloom Cotton',
+        color: 'Blue',
+        featured: false
+      }
+    ];
+
+    const categories = ['All', 'Silk Sarees', 'Cotton Sarees', 'Designer Sarees', 'Banarasi', 'Bridal'];
+
+    // State
+    let state = {
+      selectedCategory: 'All',
+      infoOpen: false,
+      mobileMenuOpen: false,
+      adminOpen: false,
+      adminPassword: 'Saee@515251'
+    };
+
+    // Helper function to create icon element
+    function createIcon(iconName, size = 24) {
+      const i = document.createElement('i');
+      i.setAttribute('data-lucide', iconName);
+      i.setAttribute('width', size);
+      i.setAttribute('height', size);
+      return i;
+    }
+
+    // Render functions
+    function renderHeader() {
+      return `
+        <header class="header">
+          <div class="top-bar">
+            <div class="top-bar-content">
+              <div class="top-bar-left">
+                <div class="top-bar-item">
+                  <i data-lucide="phone" width="14" height="14"></i>
+                  <span>+91 94034 43244</span>
+                </div>
+                <div class="top-bar-item hide-mobile">
+                  <i data-lucide="map-pin" width="14" height="14"></i>
+                  <span>Visit our store in Yeola</span>
+                </div>
+              </div>
+              <div class="top-bar-right">
+                Free Shipping on Orders Above ₹2000
+              </div>
+            </div>
+          </div>
+
+          <div class="main-header">
+            <a href="#" class="logo">
+              <span class="logo-text">Nandini Paithani</span>
+            </a>
+
+            <nav class="desktop-nav">
+            </nav>
+
+            <div class="header-actions">
+              <button class="info-button" onclick="toggleInfo()">
+                <i data-lucide="info" width="20" height="20"></i>
+                <span>Store Info</span>
+              </button>
+              <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <i data-lucide="${state.mobileMenuOpen ? 'x' : 'menu'}" width="24" height="24"></i>
+              </button>
+            </div>
+          </div>
+
+            <div class="mobile-nav ${state.mobileMenuOpen ? 'active' : ''}">
+            <nav class="mobile-nav-content">
+            </nav>
+          </div>
+        </header>
+      `;
+    }
+
+    function renderHero() {
+      return `
+        <div class="hero">
+          <img 
+            src="images/banner.jpg"
+            alt="Beautiful Sarees Collection"
+          />
+          <div class="hero-overlay">
+            <div class="hero-content">
+              <div class="hero-text">
+                <h2>Timeless Elegance in Every Drape</h2>
+                <p>Discover our exquisite collection of handpicked sarees</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderProductCard(product) {
+      const discount = product.originalPrice 
+        ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
+        : 0;
+
+      return `
+        <div class="product-card">
+          <div class="product-image-container">
+            <img src="${product.image}" alt="${product.name}" class="product-image" />
+            ${discount ? `<div class="discount-badge">${discount}% OFF</div>` : ''}
+            <button class="wishlist-button">
+              <i data-lucide="heart" width="20" height="20" style="color: #ef4444;"></i>
+            </button>
+          </div>
+          
+          <div class="product-info">
+            <div class="product-category">${product.category}</div>
+            <h3 class="product-name">${product.name}</h3>
+            
+            <div class="product-price">
+              <span class="current-price">₹${product.price.toLocaleString()}</span>
+              ${product.originalPrice ? `<span class="original-price">₹${product.originalPrice.toLocaleString()}</span>` : ''}
+            </div>
+
+            <div class="product-tags">
+              <span class="product-tag">${product.fabric}</span>
+              <span class="product-tag">${product.color}</span>
+            </div>
+
+            <button class="contact-button" onclick="openWhatsApp()">
+              <i data-lucide="phone" width="18" height="18"></i>
+              Contact to Buy
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderProducts() {
+      const filteredProducts = state.selectedCategory === 'All'
+        ? products
+        : products.filter(p => p.category === state.selectedCategory);
+
+      return `
+        <section class="section">
+          <div class="section-header">
+            <h2 class="section-title">${state.selectedCategory === 'All' ? 'All Sarees' : state.selectedCategory}</h2>
+            <p class="section-subtitle">${filteredProducts.length} ${filteredProducts.length === 1 ? 'product' : 'products'} available</p>
+          </div>
+          
+          <div class="product-grid">
+            ${filteredProducts.map(renderProductCard).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderAboutUs() {
+      return `
+        <section class="section bg-gray">
+          <div class="section-header">
+            <h2 class="section-title">About Nandini Paithani</h2>
+            <p class="section-subtitle">Our Story and Commitment</p>
+          </div>
+          
+          <div style="max-width: 800px; margin: 0 auto; line-height: 1.8;">
+            <p style="margin-bottom: 1.5rem; color: #4b5563; font-size: 1.05rem;">
+              Since 1995, Nandini Paithani has been Yeola's premier destination for authentic, handcrafted sarees. 
+              We take pride in offering an exquisite collection sourced directly from master weavers across India.
+            </p>
+            
+            <p style="margin-bottom: 1.5rem; color: #4b5563; font-size: 1.05rem;">
+              Our mission is to preserve the timeless art of saree weaving while making premium, authentic sarees 
+              accessible to customers who appreciate quality and craftsmanship. Every saree in our collection tells a story 
+              of dedication, tradition, and excellence.
+            </p>
+            
+            <p style="color: #4b5563; font-size: 1.05rem;">
+              With over 25 years of experience, our team is passionate about helping you find the perfect saree for every 
+              occasion. Visit us today and experience the beauty of authentic Indian textiles.
+            </p>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderWhyChooseUs() {
+      return `
+        <section class="section">
+          <h2 class="section-title" style="text-align: center; margin-bottom: 3rem;">Why Choose Nandini Paithani?</h2>
+          
+          <div class="features-grid">
+            <div class="feature-item">
+              <div class="feature-icon">✓</div>
+              <h3 class="feature-title">Authentic Quality</h3>
+              <p class="feature-description">
+                100% authentic sarees sourced directly from master weavers across India
+              </p>
+            </div>
+            
+            <div class="feature-item">
+              <div class="feature-icon">★</div>
+              <h3 class="feature-title">Expert Guidance</h3>
+              <p class="feature-description">
+                Our experienced staff helps you find the perfect saree for every occasion
+              </p>
+            </div>
+            
+            <div class="feature-item">
+              <div class="feature-icon">♥</div>
+              <h3 class="feature-title">Trusted Since 1995</h3>
+              <p class="feature-description">
+                Over 25 years of serving customers with love and dedication
+              </p>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderFooter() {
+      return `
+        <footer class="footer">
+          <div class="footer-content">
+            <div class="footer-grid">
+              <div class="footer-section">
+                <h3>Nandini Paithani</h3>
+                <p>
+                  Your trusted destination for authentic and beautiful sarees. 
+                  Bringing timeless elegance to your wardrobe since 1995.
+                </p>
+              </div>
+
+              <div class="footer-section">
+                <h4>Contact Us</h4>
+                <ul class="footer-contact">
+                  <li>
+                    <i data-lucide="map-pin" width="16" height="16"></i>
+                    <span>Nandini Paithani and Silk Sarees, Lonari Lane, opposite Datta Mandir, Patil Wada, Yeola, Maharashtra 423401</span>
+                  </li>
+                  <li>
+                    <i data-lucide="phone" width="16" height="16"></i>
+                    <span>+91 94034 43244 / +91 92723 20608</span>
+                  </li>
+                  <li>
+                    <i data-lucide="mail" width="16" height="16"></i>
+                    <span>myfacebook1920@gmail.com</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="footer-section">
+                <h4>Store Hours</h4>
+                <ul class="footer-contact">
+                  <li>Monday - Saturday</li>
+                  <li>10:00 AM - 8:00 PM</li>
+                  <li style="padding-top: 0.5rem;">Sunday</li>
+                  <li>11:00 AM - 6:00 PM</li>
+                </ul>
+                
+                <div class="social-links">
+                  <a href="#" class="social-link">
+                    <i data-lucide="facebook" width="18" height="18"></i>
+                  </a>
+                  <a href="#" class="social-link">
+                    <i data-lucide="instagram" width="18" height="18"></i>
+                  </a>
+                  <a href="#" class="social-link">
+                    <i data-lucide="twitter" width="18" height="18"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="footer-bottom">
+              <p>&copy; Nandini Paithani. All rights reserved. Crafted with love for saree enthusiasts.</p>
+            </div>
+          </div>
+        </footer>
+      `;
+    }
+
+    function renderInformation() {
+      return `
+        <div class="backdrop ${state.infoOpen ? 'active' : ''}" onclick="toggleInfo()"></div>
+        
+        <div class="info-panel ${state.infoOpen ? 'active' : ''}">
+          <div class="info-header">
+            <h2>About Nandini Paithani</h2>
+            <button class="close-button" onclick="toggleInfo()">
+              <i data-lucide="x" width="24" height="24"></i>
+            </button>
+          </div>
+
+          <div class="info-content">
+            <div class="info-section">
+              <h3>Welcome to Our Store</h3>
+              <p>
+                Since 1995, Nandini Paithani has been Yeola's premier destination for authentic, handcrafted sarees. 
+                We take pride in offering an exquisite collection sourced directly from master weavers across India.
+              </p>
+            </div>
+
+            <div class="info-section">
+              <h3>Visit Our Store</h3>
+              <div class="info-items">
+                <div class="info-item">
+                  <i data-lucide="map-pin" width="24" height="24" class="info-icon"></i>
+                  <div class="info-item-content">
+                    <p>Address</p>
+                    <p>Nandini Paithani and Silk Sarees, Lonari Lane, opposite Datta Mandir, Patil Wada, Yeola, Maharashtra 423401</p>
+                  </div>
+                </div>
+
+                <div class="info-item">
+                  <i data-lucide="phone" width="24" height="24" class="info-icon"></i>
+                  <div class="info-item-content">
+                    <p>Phone</p>
+                    <p>+91 94034 43244</p>
+                    <p>+91 92723 20608</p>
+                  </div>
+                </div>
+
+                <div class="info-item">
+                  <i data-lucide="mail" width="24" height="24" class="info-icon"></i>
+                  <div class="info-item-content">
+                    <p>Email</p>
+                    <p>myfacebook1920@gmail.com</p>
+                  </div>
+                </div>
+
+                <div class="info-item">
+                  <i data-lucide="clock" width="24" height="24" class="info-icon"></i>
+                  <div class="info-item-content">
+                    <p>Store Hours</p>
+                    <p>Monday - Saturday: 10:00 AM - 8:00 PM</p>
+                    <p>Sunday: 10:00 AM - 8:00 PM</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-section">
+              <h3>Why Choose Us?</h3>
+              <div class="info-items">
+                <div class="info-item">
+                  <i data-lucide="award" width="24" height="24" class="info-icon"></i>
+                  <div class="info-item-content">
+                    <p>Authentic Quality</p>
+                    <p>100% authentic sarees from master weavers</p>
+                  </div>
+                </div>
+
+                <div class="info-item">
+                  <i data-lucide="users" width="24" height="24" class="info-icon"></i>
+                  <div class="info-item-content">
+                    <p>Expert Guidance</p>
+                    <p>Personalized styling assistance from our team</p>
+                  </div>
+                </div>
+
+                <div class="info-item">
+                  <i data-lucide="heart" width="24" height="24" class="info-icon"></i>
+                  <div class="info-item-content">
+                    <p>Heritage & Trust</p>
+                    <p>Serving customers with love since 1995</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+       
+            <div class="info-section">
+              <h3>Find Us</h3>
+              <a href="https://share.google/n3bia9CmoiBxSE7Ln" target="_blank" rel="noopener noreferrer" class="map-link">
+                <div class="map-placeholder">
+                  <div class="map-content">
+                    <i data-lucide="map-pin" width="48" height="48"></i>
+                    <p>LOCATION</p>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <div class="info-section">
+              <div class="cta-box">
+                <h3>Visit Us Today!</h3>
+                <p>
+                  Experience the beauty of our collection in person. Our team is ready to help you find the perfect saree.
+                </p>
+                <a href="tel:+919403443244" class="cta-button">Call Now</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Event handlers
+    function selectCategory(category) {
+      state.selectedCategory = category;
+      render();
+    }
+
+    function toggleInfo() {
+      state.infoOpen = !state.infoOpen;
+      render();
+    }
+
+    function toggleMobileMenu() {
+      state.mobileMenuOpen = !state.mobileMenuOpen;
+      render();
+    }
+
+    function openWhatsApp() {
+      const phoneNumber = '919403443244';
+      const message = 'Hello! I am interested in your sarees. Could you please help me?';
+      const encodedMessage = encodeURIComponent(message);
+      const whatsappLink = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+      window.open(whatsappLink, '_blank');
+    }
+
+    // Admin Panel Functions
+    let products = [];
+    let adminPasswordVerified = false;
+
+    function loadProducts() {
+      const saved = localStorage.getItem('paithaniProducts');
+      if (saved) {
+        products = JSON.parse(saved);
+      } else {
+        products = JSON.parse(JSON.stringify(defaultProducts));
+        saveProducts();
+      }
+    }
+
+    function saveProducts() {
+      localStorage.setItem('paithaniProducts', JSON.stringify(products));
+    }
+
+    function toggleAdmin() {
+      if (adminPasswordVerified) {
+        state.adminOpen = !state.adminOpen;
+      } else {
+        state.adminOpen = !state.adminOpen;
+      }
+      if (state.adminOpen) {
+        window.location.hash = 'admin';
+      } else {
+        window.location.hash = '';
+      }
+      render();
+    }
+
+    function verifyPassword() {
+      const password = document.getElementById('adminPassword').value;
+      if (password === state.adminPassword) {
+        adminPasswordVerified = true;
+        render();
+      } else {
+        alert('Incorrect password!');
+      }
+    }
+
+    function addProduct() {
+      const name = document.getElementById('productName').value;
+      const category = document.getElementById('productCategory').value;
+      const price = parseFloat(document.getElementById('productPrice').value);
+      const originalPrice = document.getElementById('productOriginalPrice').value ? parseFloat(document.getElementById('productOriginalPrice').value) : null;
+      const imageInput = document.getElementById('productImageFile').files[0];
+      const imageUrl = document.getElementById('productImage').value;
+      const fabric = document.getElementById('productFabric').value;
+      const color = document.getElementById('productColor').value;
+
+      if (!name || !category || !price || (!imageInput && !imageUrl) || !fabric || !color) {
+        alert('Please fill all required fields and upload an image!');
+        return;
+      }
+
+      if (imageInput) {
+        // Convert image to base64
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const newProduct = {
+            id: Date.now().toString(),
+            name: name,
+            category: category,
+            price: price,
+            originalPrice: originalPrice,
+            image: e.target.result, // Base64 image data
+            description: `Beautiful ${category.toLowerCase()} with ${fabric} and ${color} color.`,
+            fabric: fabric,
+            color: color,
+            featured: false
+          };
+
+          products.push(newProduct);
+          saveProducts();
+
+          // Clear form
+          document.getElementById('productForm').reset();
+          document.getElementById('previewImage').src = '';
+          document.getElementById('previewImage').style.display = 'none';
+          alert('Product added successfully!');
+          render();
+        };
+        reader.readAsDataURL(imageInput);
+      } else {
+        const newProduct = {
+          id: Date.now().toString(),
+          name: name,
+          category: category,
+          price: price,
+          originalPrice: originalPrice,
+          image: imageUrl,
+          description: `Beautiful ${category.toLowerCase()} with ${fabric} and ${color} color.`,
+          fabric: fabric,
+          color: color,
+          featured: false
+        };
+
+        products.push(newProduct);
+        saveProducts();
+
+        // Clear form
+        document.getElementById('productForm').reset();
+        alert('Product added successfully!');
+        render();
+      }
+    }
+
+    function previewImage(event) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const preview = document.getElementById('previewImage');
+          preview.src = e.target.result;
+          preview.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function deleteProduct(id) {
+      if (confirm('Are you sure you want to delete this product?')) {
+        products = products.filter(p => p.id !== id);
+        saveProducts();
+        render();
+      }
+    }
+
+    // Add product programmatically from code
+    function addProductFromCode(productData) {
+      // productData should have: name, category, price, image, fabric, color
+      // Optional: originalPrice, description
+      const newProduct = {
+        id: Date.now().toString(),
+        name: productData.name,
+        category: productData.category,
+        price: productData.price,
+        originalPrice: productData.originalPrice || null,
+        image: productData.image,
+        description: productData.description || `Beautiful ${productData.category.toLowerCase()} with ${productData.fabric} and ${productData.color} color.`,
+        fabric: productData.fabric,
+        color: productData.color,
+        featured: productData.featured || false
+      };
+
+      products.push(newProduct);
+      saveProducts();
+      render();
+      return newProduct;
+    }
+
+    function logoutAdmin() {
+      adminPasswordVerified = false;
+      state.adminOpen = false;
+      render();
+    }
+
+    function renderAdminPanel() {
+      if (!adminPasswordVerified) {
+        return `
+          <div class="admin-backdrop ${state.adminOpen ? 'active' : ''}" onclick="toggleAdmin()"></div>
+          <div class="admin-panel ${state.adminOpen ? 'active' : ''}">
+            <div class="admin-header">
+              <h2>Admin Login</h2>
+              <button class="close-button" onclick="toggleAdmin()">
+                <i data-lucide="x" width="24" height="24"></i>
+              </button>
+            </div>
+            <div class="admin-content">
+              <div class="password-form">
+                <h3>Enter Admin Password</h3>
+                <input type="password" id="adminPassword" placeholder="Enter password" />
+                <button class="admin-button" style="margin-top: 1rem;" onclick="verifyPassword()">Login</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="admin-backdrop ${state.adminOpen ? 'active' : ''}" onclick="toggleAdmin()"></div>
+        <div class="admin-panel ${state.adminOpen ? 'active' : ''}">
+          <div class="admin-header">
+            <h2>Add New Product</h2>
+            <button class="close-button" onclick="toggleAdmin()">
+              <i data-lucide="x" width="24" height="24"></i>
+            </button>
+          </div>
+          <div class="admin-content">
+            <div class="success-message" style="display: none;" id="successMsg">Product added successfully!</div>
+            
+            <form class="admin-form" id="productForm">
+              <div class="form-group">
+                <label>Product Name *</label>
+                <input type="text" id="productName" placeholder="e.g., Double Pallu Paithani" required />
+              </div>
+
+              <div class="form-group">
+                <label>Category *</label>
+                <select id="productCategory" required>
+                  <option value="">Select Category</option>
+                  <option value="Silk Sarees">Silk Sarees</option>
+                  <option value="Cotton Sarees">Cotton Sarees</option>
+                  <option value="Designer Sarees">Designer Sarees</option>
+                  <option value="Banarasi">Banarasi</option>
+                  <option value="Bridal">Bridal</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Price (₹) *</label>
+                <input type="number" id="productPrice" placeholder="e.g., 1599" required />
+              </div>
+
+              <div class="form-group">
+                <label>Original Price (₹)</label>
+                <input type="number" id="productOriginalPrice" placeholder="e.g., 2999" />
+              </div>
+
+              <div class="form-group">
+                <label>Upload Image from Mobile *</label>
+                <input type="file" id="productImageFile" accept="image/*" onchange="previewImage(event)" />
+                <img id="previewImage" style="display: none; margin-top: 0.5rem; max-width: 100%; border-radius: 0.5rem;" />
+              </div>
+
+              <div class="form-group">
+                <label>Or Image URL</label>
+                <input type="text" id="productImage" placeholder="e.g., images/saree1.jpg" />
+              </div>
+
+              <div class="form-group">
+                <label>Fabric *</label>
+                <input type="text" id="productFabric" placeholder="e.g., Semi Silk" required />
+              </div>
+
+              <div class="form-group">
+                <label>Color *</label>
+                <input type="text" id="productColor" placeholder="e.g., Red & Gold" required />
+              </div>
+
+              <button type="button" class="admin-button" onclick="addProduct()">Add Product</button>
+            </form>
+
+            <div class="products-list">
+              <h3>Your Products (${products.length})</h3>
+              ${products.map(p => `
+                <div class="product-item">
+                  <div class="product-item-info">
+                    <div class="product-item-name">${p.name}</div>
+                    <div class="product-item-price">₹${p.price} - ${p.category}</div>
+                  </div>
+                  <button class="delete-product-btn" onclick="deleteProduct('${p.id}')">Delete</button>
+                </div>
+              `).join('')}
+            </div>
+
+            <button class="admin-button" style="background: #ef4444; margin-top: 2rem;" onclick="logoutAdmin()">Logout</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // Main render function
+    function render() {
+      const app = document.getElementById('app');
+      app.innerHTML = `
+        ${renderHeader()}
+        ${renderHero()}
+        <main>
+          ${renderAboutUs()}
+          ${renderProducts()}
+          ${renderWhyChooseUs()}
+        </main>
+        ${renderFooter()}
+        ${renderInformation()}
+        ${renderAdminPanel()}
+      `;
+
+      // Initialize Lucide icons
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    }
+
+    // Initial render
+    document.addEventListener('DOMContentLoaded', function() {
+      loadProducts();
+      
+      // Check if admin panel should be opened from URL
+      if (window.location.hash === '#admin') {
+        state.adminOpen = true;
+      }
+      
+      render();
+      
+      // Example: To add a product from code, use this in the browser console:
+      // addProductFromCode({
+      //   name: 'Product Name',
+      //   category: 'Silk Sarees', // Must be one of: Silk Sarees, Cotton Sarees, Designer Sarees, Banarasi, Bridal
+      //   price: 1999,
+      //   originalPrice: 2999, // Optional
+      //   image: 'images/saree5.jpg', // Or base64 image data
+      //   fabric: 'Pure Silk',
+      //   color: 'Red & Gold',
+      //   featured: true // Optional
+      // });
+    });
+
+    // Listen for URL hash changes
+    window.addEventListener('hashchange', function() {
+      if (window.location.hash === '#admin') {
+        state.adminOpen = true;
+      } else {
+        state.adminOpen = false;
+        adminPasswordVerified = false;
+      }
+      render();
+    });
+  </script>
+</body>
+</html>
